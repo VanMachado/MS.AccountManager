@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="MS.AccountManager.Application/MS.AccountManager.Application.csproj" Id="aa55b2f1-780b-44ce-a290-ae53323080f6" />
+  <Project Path="MS.AccountManager.Crosscuting/MS.AccountManager.Crosscuting.csproj" Id="e8d32e76-17eb-404c-b638-820753ab080a" />
+  <Project Path="MS.AccountManager.Domain/MS.AccountManager.Domain.csproj" Id="c39d3ac3-f4a8-446a-a9d3-2af9f37644eb" />
+  <Project Path="MS.AccountManager.Infra/MS.AccountManager.Infra.csproj" Id="a6a420c3-56ee-4e9a-bdde-926e23cda388" />
+  <Project Path="MS.AccountManager/MS.AccountManager.API.csproj" />
+</Solution>

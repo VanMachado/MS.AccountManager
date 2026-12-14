@@ -1,0 +1,6 @@
+@MS.AccountManager_HostAddress = http://localhost:5191
+
+GET {{MS.AccountManager_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
