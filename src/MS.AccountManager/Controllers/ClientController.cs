@@ -88,10 +88,10 @@ namespace MS.AccountManager.API.Controllers
             if (result.IsSuccess)
                 return Ok(result.Value);
 
-            return result.Error switch
+            return result.Error.Code switch
             {
-                var e when e == ErrorCatalog.ClientNotFound => NotFound(result.Error),
-                var e when e == ErrorCatalog.InternalError =>
+                var code when code == ErrorCatalog.ClientNotFound.Code => NotFound(result.Error),
+                var code when code == ErrorCatalog.InternalError.Code =>
                     StatusCode(StatusCodes.Status500InternalServerError, result.Error),
                 _ => BadRequest(result.Error)
             };
