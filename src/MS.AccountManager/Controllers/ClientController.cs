@@ -4,6 +4,7 @@ using MS.AccountManager.Crosscuting.Dtos;
 using MS.AccountManager.Crosscuting.Results;
 using MS.AccountManager.Domain.Entities;
 using MS.AccountManager.Domain.Interfaces;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace MS.AccountManager.API.Controllers
 {
@@ -21,6 +22,7 @@ namespace MS.AccountManager.API.Controllers
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> Create([FromBody] Client client, CancellationToken ct)
         {
             var result = await _clientService.CreateClientAsync(client, ct);
@@ -33,6 +35,7 @@ namespace MS.AccountManager.API.Controllers
         [HttpPut("{id}")]
         [ProducesResponseType(typeof(Client), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> Update([FromRoute] int id, [FromBody] Client client, CancellationToken ct)
         {
             client.Id = id;
@@ -44,6 +47,7 @@ namespace MS.AccountManager.API.Controllers
         [HttpGet]
         [ProducesResponseType(typeof(IEnumerable<ClientDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> GetAll(
             [FromQuery] int page = 1,
             [FromQuery] int pageSize = 20,
@@ -60,8 +64,9 @@ namespace MS.AccountManager.API.Controllers
         [HttpGet("{id}")]
         [ProducesResponseType(typeof(ClientDto), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> GetById([FromRoute] int id, CancellationToken ct)
-        {            
+        {
             var result = await _clientService.GetClientByIdAsync(id, ct);
 
             return ToActionResult(result);
@@ -70,6 +75,7 @@ namespace MS.AccountManager.API.Controllers
         [HttpDelete("{id}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> Delete([FromRoute] int id, CancellationToken ct)
         {
             var result = await _clientService.DeleteClientByIdAsync(id, ct);
@@ -82,9 +88,13 @@ namespace MS.AccountManager.API.Controllers
             if (result.IsSuccess)
                 return Ok(result.Value);
 
-            return result.Error == ErrorCatalog.ClientNotFound
-                ? NotFound(result.Error)
-                : BadRequest(result.Error);
+            return result.Error switch
+            {
+                var e when e == ErrorCatalog.ClientNotFound => NotFound(result.Error),
+                var e when e == ErrorCatalog.InternalError =>
+                    StatusCode(StatusCodes.Status500InternalServerError, result.Error),
+                _ => BadRequest(result.Error)
+            };
         }
     }
 }
