@@ -9,10 +9,12 @@ namespace MS.AccountManager.Infra.Database.Initializer
     public class DatabaseInitializer : IHostedService
     { 
         private readonly DatabaseSettings _options;
+        private readonly IHostEnvironment _environment;
 
-        public DatabaseInitializer(IOptions<DatabaseSettings> options)
+        public DatabaseInitializer(IOptions<DatabaseSettings> options, IHostEnvironment environment)
         {
             _options = options.Value;
+            _environment = environment;
         }
 
         public async Task StartAsync(CancellationToken ct)
@@ -49,6 +51,24 @@ namespace MS.AccountManager.Infra.Database.Initializer
                 );
 
                 CREATE UNIQUE INDEX UX_Clients_Document ON dbo.Clients (Document);
+            END", cancellationToken: ct));
+
+            if (_environment.IsDevelopment())
+                await SeedAsync(db, ct);
+        }
+
+        private static async Task SeedAsync(SqlConnection db, CancellationToken ct)
+        {
+            await db.ExecuteAsync(new CommandDefinition(@"
+            IF NOT EXISTS (SELECT 1 FROM dbo.Clients)
+            BEGIN
+                INSERT INTO dbo.Clients (ClientName, Document, Status)
+                VALUES
+                    (N'Ana Souza',        N'00000000001', 1),
+                    (N'Bruno Lima',       N'00000000002', 1),
+                    (N'Carla Menezes',    N'00000000003', 1),
+                    (N'Diego Ferreira',   N'00000000004', 1),
+                    (N'Elisa Rocha',      N'00000000005', 1);
             END", cancellationToken: ct));
         }
 

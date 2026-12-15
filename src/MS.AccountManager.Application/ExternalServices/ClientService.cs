@@ -8,8 +8,8 @@ namespace MS.AccountManager.Application.ExternalServices
 {
     public class ClientService : IClientService
     {
-        public readonly IClientRepository _clientRepository;
-        public readonly ILogger<ClientService> _logger;
+        private readonly IClientRepository _clientRepository;
+        private readonly ILogger<ClientService> _logger;
 
         public ClientService(
             IClientRepository clientRepository,
@@ -85,7 +85,7 @@ namespace MS.AccountManager.Application.ExternalServices
 
         public async Task<Response<bool>> DeleteClientByIdAsync(int id, CancellationToken ct)
         {
-            _logger.LogInformation("[ONBOARDING] - Obtencao de cliente iniciada");
+            _logger.LogInformation("[ONBOARDING] - Delecao de cliente iniciada");
 
             var result = await _clientRepository.DeleteClientByIdAsync(id, ct);
 
@@ -95,7 +95,7 @@ namespace MS.AccountManager.Application.ExternalServices
                 return Response<bool>.Failure(ErrorCatalog.InvalidParameters);
             }
 
-            _logger.LogInformation("[ONBOARDING] - Obtencao de cliente finalizada com sucesso");
+            _logger.LogInformation("[ONBOARDING] - Delecao de cliente finalizada com sucesso");
             return Response<bool>.Success(result);
         }
     }
