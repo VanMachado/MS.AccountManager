@@ -2,7 +2,7 @@
 using MS.AccountManager.Crosscuting.Constatnts;
 using MS.AccountManager.Crosscuting.Results;
 using MS.AccountManager.Domain.Entities;
-using MS.AccountManager.Infra.ExternalServices;
+using MS.AccountManager.Domain.Interfaces;
 
 namespace MS.AccountManager.Application.ExternalServices
 {
@@ -36,7 +36,7 @@ namespace MS.AccountManager.Application.ExternalServices
         }
 
         public async Task<Response<Client>> UpdateClientAsync(Client client, CancellationToken ct)
-        {
+        {   
             _logger.LogInformation("[ONBOARDING] - Atualizacao do cliente iniciada");
 
             var result = await _clientRepository.UpdateClientAsync(client, ct);

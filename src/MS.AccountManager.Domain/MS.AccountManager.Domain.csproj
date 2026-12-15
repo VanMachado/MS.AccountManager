@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\MS.AccountManager.Crosscuting\MS.AccountManager.Crosscuting.csproj" />
+  </ItemGroup>
+
 </Project>

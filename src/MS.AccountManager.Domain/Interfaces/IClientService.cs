@@ -1,7 +1,7 @@
 ﻿using MS.AccountManager.Crosscuting.Results;
 using MS.AccountManager.Domain.Entities;
 
-namespace MS.AccountManager.Infra.ExternalServices
+namespace MS.AccountManager.Domain.Interfaces
 {
     public interface IClientService
     {

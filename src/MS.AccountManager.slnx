@@ -3,5 +3,6 @@
   <Project Path="MS.AccountManager.Crosscuting/MS.AccountManager.Crosscuting.csproj" Id="e8d32e76-17eb-404c-b638-820753ab080a" />
   <Project Path="MS.AccountManager.Domain/MS.AccountManager.Domain.csproj" Id="c39d3ac3-f4a8-446a-a9d3-2af9f37644eb" />
   <Project Path="MS.AccountManager.Infra/MS.AccountManager.Infra.csproj" Id="a6a420c3-56ee-4e9a-bdde-926e23cda388" />
+  <Project Path="MS.AccountManager.Test/MS.AccountManager.Test.csproj" Id="5432147d-c367-45a1-a08b-ef07d7a57600" />
   <Project Path="MS.AccountManager/MS.AccountManager.API.csproj" />
 </Solution>

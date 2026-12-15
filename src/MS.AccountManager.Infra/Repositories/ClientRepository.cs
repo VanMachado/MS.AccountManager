@@ -3,8 +3,8 @@ using Microsoft.Extensions.Caching.Memory;
 using MS.AccountManager.Crosscuting.Constatnts;
 using MS.AccountManager.Crosscuting.Results;
 using MS.AccountManager.Domain.Entities;
+using MS.AccountManager.Domain.Interfaces;
 using MS.AccountManager.Infra.Database;
-using MS.AccountManager.Infra.ExternalServices;
 
 namespace MS.AccountManager.Infra.Repositories
 {

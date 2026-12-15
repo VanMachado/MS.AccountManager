@@ -2,7 +2,7 @@
 using MS.AccountManager.Crosscuting.Constatnts;
 using MS.AccountManager.Crosscuting.Results;
 using MS.AccountManager.Domain.Entities;
-using MS.AccountManager.Infra.ExternalServices;
+using MS.AccountManager.Domain.Interfaces;
 
 namespace MS.AccountManager.API.Controllers
 {

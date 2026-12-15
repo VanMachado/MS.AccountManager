@@ -1,5 +1,5 @@
 ﻿using MS.AccountManager.Application.ExternalServices;
-using MS.AccountManager.Infra.ExternalServices;
+using MS.AccountManager.Domain.Interfaces;
 using MS.AccountManager.Infra.Repositories;
 
 namespace MS.AccountManager.API.Extensions
