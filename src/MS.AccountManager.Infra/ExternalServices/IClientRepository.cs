@@ -1,13 +1,14 @@
-﻿using MS.AccountManager.Domain.Entities;
+﻿using MS.AccountManager.Crosscuting.Results;
+using MS.AccountManager.Domain.Entities;
 
 namespace MS.AccountManager.Infra.ExternalServices
 {
     public interface IClientRepository
     {
-        Task<bool> CreateClientAsync(Client client);
-        Task<Client> UpdateClientAsync(Client client);
-        Task<IEnumerable<Client>> GetClientsAsync();
-        Task<Client> GetClientByIdAsync(int id);
-        Task<bool> DeleteClientByIdAsync(int id);
+        Task<bool> CreateClientAsync(Client client, CancellationToken ct);
+        Task<Client?> UpdateClientAsync(Client client, CancellationToken ct);
+        Task<PagedResult<Client>> GetClientsAsync(int page, int pageSize, CancellationToken ct);
+        Task<Client?> GetClientByIdAsync(int id, CancellationToken ct);
+        Task<bool> DeleteClientByIdAsync(int id, CancellationToken ct);
     }
 }

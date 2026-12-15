@@ -12,7 +12,11 @@
 
   <ItemGroup>
     <Folder Include="Controllers\" />
-    <Folder Include="Extensions\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MS.AccountManager.Crosscuting\MS.AccountManager.Crosscuting.csproj" />
+    <ProjectReference Include="..\MS.AccountManager.Infra\MS.AccountManager.Infra.csproj" />
   </ItemGroup>
 
 </Project>

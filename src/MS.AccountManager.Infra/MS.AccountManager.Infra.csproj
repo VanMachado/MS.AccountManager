@@ -1,18 +1,24 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
 
-  <ItemGroup>
-    <Folder Include="Database\" />
-    <Folder Include="Repositories\" />
-  </ItemGroup>
+	<ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\MS.AccountManager.Domain\MS.AccountManager.Domain.csproj" />
-  </ItemGroup>
+			<PackageReference Include="Dapper" Version="2.1.35" />
+			<PackageReference Include="Microsoft.Data.SqlClient" Version="5.2.2" />
+			<PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="8.0.1" />
+			<PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="8.0.1" />
+			<PackageReference Include="Microsoft.Extensions.Options" Version="8.0.2" />
+
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\MS.AccountManager.Crosscuting\MS.AccountManager.Crosscuting.csproj" />
+		<ProjectReference Include="..\MS.AccountManager.Domain\MS.AccountManager.Domain.csproj" />
+	</ItemGroup>
 
 </Project>
