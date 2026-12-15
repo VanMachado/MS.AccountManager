@@ -35,6 +35,7 @@ namespace MS.AccountManager.Infra.Repositories
             if (newId is null or <= 0)
                 return false;
 
+            client.Id = newId.Value;
             _cache.Set(newId.Value, client, CacheOptions);
 
             return true;
