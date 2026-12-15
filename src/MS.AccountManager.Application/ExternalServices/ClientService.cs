@@ -24,80 +24,126 @@ namespace MS.AccountManager.Application.ExternalServices
         {
             _logger.LogInformation("[ONBOARDING] - Criacao do cliente iniciada");
 
-            var result = await _clientRepository.CreateClientAsync(client, ct);
-
-            if (!result)
+            try
             {
-                _logger.LogError("[ONBOARDING] - Criacao do cliente nao finalizada");
-                return Response<bool>.Failure(ErrorCatalog.InvalidParameters);
-            }
+                var result = await _clientRepository.CreateClientAsync(client, ct);
 
-            _logger.LogInformation("[ONBOARDING] - Criacao do cliente finalizada com sucesso");
-            return Response<bool>.Success(result);
+                if (!result)
+                {
+                    _logger.LogError("[ONBOARDING] - Criacao do cliente nao finalizada");
+                    return Response<bool>.Failure(ErrorCatalog.InvalidParameters);
+                }
+
+                _logger.LogInformation("[ONBOARDING] - Criacao do cliente finalizada com sucesso");
+                return Response<bool>.Success(result);
+            }
+            catch (Exception)
+            {
+                _logger.LogError("[ONBOARDING] - Algo inesperado ocorreu, contate o administrador!");
+
+                return Response<bool>.Failure(ErrorCatalog.InternalError);
+            }
         }
 
         public async Task<Response<ClientDto>> UpdateClientAsync(Client client, CancellationToken ct)
         {
             _logger.LogInformation("[ONBOARDING] - Atualizacao do cliente iniciada");
 
-            var result = await _clientRepository.UpdateClientAsync(client, ct);
-
-            if (result is null)
+            try
             {
-                _logger.LogError("[ONBOARDING] - Atualizacao do cliente nao finalizada");
-                return Response<ClientDto>.Failure(ErrorCatalog.ClientNotFound);
-            }
+                var result = await _clientRepository.UpdateClientAsync(client, ct);
 
-            _logger.LogInformation("[ONBOARDING] - Atualizacao do cliente finalizada com sucesso");
-            return Response<ClientDto>.Success(Client.Build(result, client.Id));
+                if (result is null)
+                {
+                    _logger.LogError("[ONBOARDING] - Atualizacao do cliente nao finalizada");
+                    return Response<ClientDto>.Failure(ErrorCatalog.ClientNotFound);
+                }
+
+                _logger.LogInformation("[ONBOARDING] - Atualizacao do cliente finalizada com sucesso");
+                return Response<ClientDto>.Success(Client.Build(result, client.Id));
+            }
+            catch (Exception)
+            {
+                _logger.LogError("[ONBOARDING] - Algo inesperado ocorreu, contate o administrador!");
+
+                return Response<ClientDto>.Failure(ErrorCatalog.InternalError);
+            }
         }
 
         public async Task<Response<PagedResult<ClientDto>>> GetClientsAsync(int page, int pageSize, CancellationToken ct)
         {
             _logger.LogInformation($"[ONBOARDING] - Obtencao de lista de clientes iniciada - Pagina: {page} - Tamanho: {pageSize}");
 
-            var result = await _clientRepository.GetClientsAsync(page, pageSize, ct);
-
-            if (result.Items.Count < 1)
+            try
             {
-                _logger.LogWarning("[ONBOARDING] - Obtencao de lista de clientes nao retornou nenhum registro");
-                return Response<PagedResult<ClientDto>>.Failure(ErrorCatalog.ClientNotFound);
-            }
+                var result = await _clientRepository.GetClientsAsync(page, pageSize, ct);
 
-            _logger.LogInformation($"[ONBOARDING] - Obtencao de lista de clientes finalizada com sucesso");            
-            return Response<PagedResult<ClientDto>>.Success(ToClientPageDto(result, page, pageSize));
+                if (result.Items.Count < 1)
+                {
+                    _logger.LogWarning("[ONBOARDING] - Obtencao de lista de clientes nao retornou nenhum registro");
+                    return Response<PagedResult<ClientDto>>.Failure(ErrorCatalog.ClientNotFound);
+                }
+
+                _logger.LogInformation($"[ONBOARDING] - Obtencao de lista de clientes finalizada com sucesso");
+                return Response<PagedResult<ClientDto>>.Success(ToClientPageDto(result, page, pageSize));
+            }
+            catch (Exception)
+            {
+                _logger.LogError("[ONBOARDING] - Algo inesperado ocorreu, contate o administrador!");
+
+                return Response<PagedResult<ClientDto>>.Failure(ErrorCatalog.InternalError);
+            }
         }
 
         public async Task<Response<ClientDto>> GetClientByIdAsync(int id, CancellationToken ct)
         {
             _logger.LogInformation("[ONBOARDING] - Obtencao de cliente iniciada");
 
-            var result = await _clientRepository.GetClientByIdAsync(id, ct);
-
-            if (result is null)
+            try
             {
-                _logger.LogError("[ONBOARDING] - Obtencao de cliente mal sucedida");
-                return Response<ClientDto>.Failure(ErrorCatalog.ClientNotFound);
-            }
+                var result = await _clientRepository.GetClientByIdAsync(id, ct);
 
-            _logger.LogInformation("[ONBOARDING] - Obtencao de cliente finalizada com sucesso");
-            return Response<ClientDto>.Success(Client.Build(result, result.Id));
+                if (result is null)
+                {
+                    _logger.LogError("[ONBOARDING] - Obtencao de cliente mal sucedida");
+                    return Response<ClientDto>.Failure(ErrorCatalog.ClientNotFound);
+                }
+
+                _logger.LogInformation("[ONBOARDING] - Obtencao de cliente finalizada com sucesso");
+                return Response<ClientDto>.Success(Client.Build(result, result.Id));
+            }
+            catch (Exception)
+            {
+                _logger.LogError("[ONBOARDING] - Algo inesperado ocorreu, contate o administrador!");
+
+                return Response<ClientDto>.Failure(ErrorCatalog.InternalError);
+            }
         }
 
         public async Task<Response<bool>> DeleteClientByIdAsync(int id, CancellationToken ct)
         {
             _logger.LogInformation("[ONBOARDING] - Delecao de cliente iniciada");
 
-            var result = await _clientRepository.DeleteClientByIdAsync(id, ct);
-
-            if (!result)
+            try
             {
-                _logger.LogError("[ONBOARDING] - Delecao de cliente mal sucedida");
-                return Response<bool>.Failure(ErrorCatalog.InvalidParameters);
+                var result = await _clientRepository.DeleteClientByIdAsync(id, ct);
+
+                if (!result)
+                {
+                    _logger.LogError("[ONBOARDING] - Delecao de cliente mal sucedida");
+                    return Response<bool>.Failure(ErrorCatalog.InvalidParameters);
+                }
+
+                _logger.LogInformation("[ONBOARDING] - Delecao de cliente finalizada com sucesso");
+                return Response<bool>.Success(result);
+            }
+            catch (Exception)
+            {
+                _logger.LogError("[ONBOARDING] - Algo inesperado ocorreu, contate o administrador!");
+
+                return Response<bool>.Failure(ErrorCatalog.InternalError);
             }
 
-            _logger.LogInformation("[ONBOARDING] - Delecao de cliente finalizada com sucesso");
-            return Response<bool>.Success(result);
         }
 
         private PagedResult<ClientDto> ToClientPageDto(PagedResult<Client> clientPage, int page, int pageSize)
@@ -111,7 +157,7 @@ namespace MS.AccountManager.Application.ExternalServices
                 clientList,
                 page,
                 pageSize,
-                clientPage.TotalCount);            
+                clientPage.TotalCount);
         }
     }
 }

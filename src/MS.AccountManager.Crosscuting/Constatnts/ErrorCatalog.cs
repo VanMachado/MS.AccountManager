@@ -9,5 +9,8 @@ namespace MS.AccountManager.Crosscuting.Constatnts
 
         public static Error InvalidParameters =>
             Error.Build(code: "ONB-ERR-002", description: "Parametros invalidos");
+
+        public static Error InternalError =>
+            Error.Build(code: "ONB-ERR-003", description: "Erro interno do servidor");
     }
 }
