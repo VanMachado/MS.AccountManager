@@ -25,7 +25,7 @@ namespace MS.AccountManager.Application.ExternalServices
 
             var result = await _clientRepository.CreateClientAsync(client, ct);
 
-            if (result)
+            if (!result)
             {
                 _logger.LogError("[ONBOARDING] - Criacao do cliente nao finalizada");
                 return Response<bool>.Failure(ErrorCatalog.InvalidParameters);
@@ -51,7 +51,7 @@ namespace MS.AccountManager.Application.ExternalServices
             return Response<Client>.Success(result);
         }
 
-        public async Task<Response<IEnumerable<Client>>> GetClientsAsync(int page, int pageSize, CancellationToken ct)
+        public async Task<Response<PagedResult<Client>>> GetClientsAsync(int page, int pageSize, CancellationToken ct)
         {
             _logger.LogInformation($"[ONBOARDING] - Obtencao de lista de clientes iniciada - Pagina: {page} - Tamanho: {pageSize}");
 
@@ -60,11 +60,11 @@ namespace MS.AccountManager.Application.ExternalServices
             if (result.Items.Count < 1)
             {
                 _logger.LogWarning("[ONBOARDING] - Obtencao de lista de clientes nao retornou nenhum registro");
-                return Response<IEnumerable<Client>>.Failure(ErrorCatalog.ClientNotFound);
+                return Response<PagedResult<Client>>.Failure(ErrorCatalog.ClientNotFound);
             }
 
-            _logger.LogInformation($"[ONBOARDING] - Atualizacao do cliente finalizada com sucesso");
-            return Response<IEnumerable<Client>>.Success(result.Items);
+            _logger.LogInformation($"[ONBOARDING] - Obtencao de lista de clientes finalizada com sucesso");
+            return Response<PagedResult<Client>>.Success(result);
         }
 
         public async Task<Response<Client>> GetClientByIdAsync(int id, CancellationToken ct)
@@ -89,7 +89,7 @@ namespace MS.AccountManager.Application.ExternalServices
 
             var result = await _clientRepository.DeleteClientByIdAsync(id, ct);
 
-            if (result)
+            if (!result)
             {
                 _logger.LogError("[ONBOARDING] - Delecao de cliente mal sucedida");
                 return Response<bool>.Failure(ErrorCatalog.InvalidParameters);

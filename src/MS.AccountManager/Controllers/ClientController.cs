@@ -34,7 +34,9 @@ namespace MS.AccountManager.API.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> Update([FromRoute] int id, [FromBody] Client client, CancellationToken ct)
         {
+            client.Id = id;
             var result = await _clientService.UpdateClientAsync(client, ct);
+
             return ToActionResult(result);
         }
 
@@ -50,6 +52,7 @@ namespace MS.AccountManager.API.Controllers
                 return BadRequest("page deve ser >= 1 e pageSize deve estar entre 1 e 100.");
 
             var result = await _clientService.GetClientsAsync(page, pageSize, ct);
+
             return ToActionResult(result);
         }
 
@@ -57,8 +60,9 @@ namespace MS.AccountManager.API.Controllers
         [ProducesResponseType(typeof(Client), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetById([FromRoute] int id, CancellationToken ct)
-        {
+        {            
             var result = await _clientService.GetClientByIdAsync(id, ct);
+
             return ToActionResult(result);
         }
 

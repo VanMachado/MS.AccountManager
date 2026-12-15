@@ -53,7 +53,8 @@ namespace MS.AccountManager.Infra.Repositories
                 return null;
             }
 
-            _cache.Set(updated.Id, updated, CacheOptions);
+            client.Id = updated.Id;
+            _cache.Set(client.Id, client, CacheOptions);
 
             return updated;
         }
