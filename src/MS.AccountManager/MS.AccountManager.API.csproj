@@ -15,6 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\MS.AccountManager.Application\MS.AccountManager.Application.csproj" />
     <ProjectReference Include="..\MS.AccountManager.Crosscuting\MS.AccountManager.Crosscuting.csproj" />
     <ProjectReference Include="..\MS.AccountManager.Infra\MS.AccountManager.Infra.csproj" />
   </ItemGroup>

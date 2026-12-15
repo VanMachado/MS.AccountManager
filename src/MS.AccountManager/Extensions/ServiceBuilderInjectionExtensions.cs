@@ -1,4 +1,5 @@
-﻿using MS.AccountManager.Infra.ExternalServices;
+﻿using MS.AccountManager.Application.ExternalServices;
+using MS.AccountManager.Infra.ExternalServices;
 using MS.AccountManager.Infra.Repositories;
 
 namespace MS.AccountManager.API.Extensions
@@ -14,6 +15,7 @@ namespace MS.AccountManager.API.Extensions
             services.AddMemoryCache();
 
             services.AddScoped<IClientRepository, ClientRepository>();
+            services.AddScoped<IClientService, ClientService>(); 
 
             return services;
         }
