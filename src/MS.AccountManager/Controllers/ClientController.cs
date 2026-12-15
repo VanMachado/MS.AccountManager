@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using MS.AccountManager.Crosscuting.Constatnts;
+using MS.AccountManager.Crosscuting.Dtos;
 using MS.AccountManager.Crosscuting.Results;
 using MS.AccountManager.Domain.Entities;
 using MS.AccountManager.Domain.Interfaces;
@@ -41,7 +42,7 @@ namespace MS.AccountManager.API.Controllers
         }
 
         [HttpGet]
-        [ProducesResponseType(typeof(IEnumerable<Client>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(IEnumerable<ClientDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<IActionResult> GetAll(
             [FromQuery] int page = 1,
@@ -57,7 +58,7 @@ namespace MS.AccountManager.API.Controllers
         }
 
         [HttpGet("{id}")]
-        [ProducesResponseType(typeof(Client), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ClientDto), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetById([FromRoute] int id, CancellationToken ct)
         {            

@@ -64,6 +64,7 @@ namespace MS.AccountManager.Infra.Repositories
             if (_cache.TryGetValue(id, out Client? cached))
                 return cached;
 
+
             await using var connection = await _factory.CreateOpenConnectionAsync(ct);
 
             var client = await connection.QuerySingleOrDefaultAsync<Client>(
@@ -95,14 +96,14 @@ namespace MS.AccountManager.Infra.Repositories
             using var results = await connection.QueryMultipleAsync(
                 new CommandDefinition(
                     ClientQueries.GetAll,
-                    new 
+                    new
                     {
-                        Offset = offset, 
-                        PageSize = pageSize 
+                        Offset = offset,
+                        PageSize = pageSize
                     }, cancellationToken: ct));
 
             var totalCount = await results.ReadSingleAsync<long>();
-            var clients = (await results.ReadAsync<Client>()).ToList();
+            var clients = (await results.ReadAsync<Client>()).ToList();            
 
             foreach (var client in clients)
                 _cache.Set(client.Id, client, CacheOptions);

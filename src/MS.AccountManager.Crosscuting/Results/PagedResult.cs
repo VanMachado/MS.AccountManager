@@ -1,7 +1,7 @@
 ﻿namespace MS.AccountManager.Crosscuting.Results
 {
     public sealed record PagedResult<T>(
-        IReadOnlyList<T> Items,
+        List<T> Items,
         int Page,
         int PageSize,
         long TotalCount)

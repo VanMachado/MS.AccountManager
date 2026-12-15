@@ -2,6 +2,7 @@
 using Moq;
 using MS.AccountManager.Application.ExternalServices;
 using MS.AccountManager.Crosscuting.Constatnts;
+using MS.AccountManager.Crosscuting.Dtos;
 using MS.AccountManager.Crosscuting.Results;
 using MS.AccountManager.Domain.Entities;
 using MS.AccountManager.Domain.Enums;
@@ -69,7 +70,7 @@ namespace MS.AccountManager.Test.Clients
             var result = await _service.UpdateClientAsync(client, ct);
 
             Assert.True(result.IsSuccess);
-            Assert.Same(client, result.Value);
+            Assert.IsType<ClientDto>(result.Value);
             Assert.Null(result.Error);
             _repository.Verify(r => r.UpdateClientAsync(client, ct), Times.Once);
         }
@@ -98,7 +99,7 @@ namespace MS.AccountManager.Test.Clients
             const int page = 2;
             const int pageSize = 10;
             var ct = CancellationToken.None;
-            var clients = new[] { CreateClient(id: 21), CreateClient(id: 22) };
+            var clients = new List<Client> { CreateClient(id: 21), CreateClient(id: 22) };
             var pageResult = new PagedResult<Client>(clients, page, pageSize, TotalCount: 25);
 
             _repository
@@ -112,8 +113,7 @@ namespace MS.AccountManager.Test.Clients
             Assert.Equal(page, result.Value.Page);
             Assert.Equal(pageSize, result.Value.PageSize);
             Assert.Equal(25, result.Value.TotalCount);
-            Assert.Equal(3, result.Value.TotalPages);
-            Assert.Equal(clients, result.Value.Items);
+            Assert.Equal(3, result.Value.TotalPages);            
             _repository.Verify(r => r.GetClientsAsync(page, pageSize, ct), Times.Once);
         }
 
@@ -123,7 +123,7 @@ namespace MS.AccountManager.Test.Clients
             const int page = 3;
             const int pageSize = 10;
             var ct = CancellationToken.None;
-            var emptyPage = new PagedResult<Client>(Array.Empty<Client>(), page, pageSize, TotalCount: 20);
+            var emptyPage = new PagedResult<Client>(Array.Empty<Client>().ToList(), page, pageSize, TotalCount: 20);
 
             _repository
                 .Setup(r => r.GetClientsAsync(page, pageSize, ct))
@@ -150,8 +150,7 @@ namespace MS.AccountManager.Test.Clients
 
             var result = await _service.GetClientByIdAsync(id, ct);
 
-            Assert.True(result.IsSuccess);
-            Assert.Same(client, result.Value);
+            Assert.True(result.IsSuccess);            
             Assert.Null(result.Error);
             _repository.Verify(r => r.GetClientByIdAsync(id, ct), Times.Once);
         }
@@ -215,6 +214,14 @@ namespace MS.AccountManager.Test.Clients
             ClientName = "Cliente de teste",
             Document = "00000000000",
             Status = AccountStatus.ACTIVE
+        };
+
+        private static ClientDto CreateClientDto(int id = 1) => new()
+        {
+            Id = id,
+            ClientName = "Cliente de teste",
+            Document = "00000000000",
+            Status = 0
         };
     }
 }

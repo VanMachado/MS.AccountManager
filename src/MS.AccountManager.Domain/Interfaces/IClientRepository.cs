@@ -1,4 +1,5 @@
-﻿using MS.AccountManager.Crosscuting.Results;
+﻿using MS.AccountManager.Crosscuting.Dtos;
+using MS.AccountManager.Crosscuting.Results;
 using MS.AccountManager.Domain.Entities;
 
 namespace MS.AccountManager.Domain.Interfaces
